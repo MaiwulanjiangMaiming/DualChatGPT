@@ -113,8 +113,9 @@ fi
 
 xcrun clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation \
     -o "$app/Contents/MacOS/DualCodex" "$source_dir/launch.m"
-codesign --force --sign - "$app/Contents/MacOS/ChatGPT"
+codesign --force --sign - --identifier local.dualcodex.side "$app/Contents/MacOS/ChatGPT"
 codesign --force --sign - "$app"
+codesign --verify --test-requirement '=identifier "local.dualcodex.side"' "$app/Contents/MacOS/ChatGPT"
 codesign --verify --deep --strict "$app"
 
 mkdir -p "$profile/codex" "$profile/desktop"

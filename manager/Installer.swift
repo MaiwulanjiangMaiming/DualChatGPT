@@ -208,16 +208,17 @@ func install(target: URL, source: URL = original, theme: String, custom: NSImage
     #endif
     try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
         .write(to: app.appendingPathComponent("Contents/Info.plist"), options: .atomic)
-    if iconOnly {
-        try run("/usr/bin/codesign", ["--force","--sign","-",app.path])
-    } else {
-        #if WECHAT
-        try run("/usr/bin/codesign", ["--force","--deep","--sign","-",app.path])
-        #else
-        try run("/usr/bin/codesign", ["--force","--sign","-",app.appendingPathComponent("Contents/MacOS/ChatGPT").path])
-        try run("/usr/bin/codesign", ["--force","--sign","-",app.path])
-        #endif
-    }
+    #if WECHAT
+    let signatureFlags = iconOnly ? ["--force", "--sign", "-"] : ["--force", "--deep", "--sign", "-"]
+    try run("/usr/bin/codesign", signatureFlags + [app.path])
+    #else
+    // The launcher replaces itself with this binary. macOS checks its signing
+    // identifier against the bundle ID when it grants notification permission.
+    let runtime = app.appendingPathComponent("Contents/MacOS/ChatGPT")
+    try run("/usr/bin/codesign", ["--force", "--sign", "-", "--identifier", identifier, runtime.path])
+    try run("/usr/bin/codesign", ["--force", "--sign", "-", app.path])
+    try run("/usr/bin/codesign", ["--verify", "--test-requirement", "=identifier \"\(identifier)\"", runtime.path])
+    #endif
     try run("/usr/bin/codesign", ["--verify","--deep","--strict",app.path])
     try validate(app, expected: identifier)
     #if !WECHAT

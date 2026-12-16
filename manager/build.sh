@@ -29,8 +29,8 @@ cat > "$contents/Info.plist" <<PLIST
 <key>CFBundleIdentifier</key><string>local.$product.manager</string>
 <key>CFBundleName</key><string>$name</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.6</string>
-<key>CFBundleVersion</key><string>7</string>
+<key>CFBundleShortVersionString</key><string>1.7</string>
+<key>CFBundleVersion</key><string>8</string>
 <key>CFBundleIconFile</key><string>Manager.icns</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 </dict></plist>
