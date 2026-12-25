@@ -4,6 +4,22 @@
 #include <string.h>
 #include <unistd.h>
 
+static int configureHTTPSProxy(NSString *codexHome) {
+    NSString *config = [codexHome.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"https-proxy"];
+    NSString *proxy = [NSString stringWithContentsOfFile:config encoding:NSUTF8StringEncoding error:NULL];
+    proxy = [proxy stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if (proxy.length == 0) {
+        return 0;
+    }
+
+    if (setenv("NODE_USE_ENV_PROXY", "1", 1) != 0 ||
+        setenv("HTTPS_PROXY", proxy.UTF8String, 1) != 0 ||
+        setenv("https_proxy", proxy.UTF8String, 1) != 0) {
+        return -1;
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     @autoreleasepool {
         NSBundle *bundle = NSBundle.mainBundle;
@@ -20,6 +36,10 @@ int main(int argc, char **argv) {
             setenv("CODEX_ELECTRON_USER_DATA_PATH", desktopData.fileSystemRepresentation, 1) != 0 ||
             unsetenv("CODEX_DESKTOP_RELAUNCH_OPEN_EVENTS") != 0) {
             perror("DualChatGPT profile");
+            return EXIT_FAILURE;
+        }
+        if (configureHTTPSProxy(codexHome) != 0) {
+            perror("DualChatGPT HTTPS proxy");
             return EXIT_FAILURE;
         }
 

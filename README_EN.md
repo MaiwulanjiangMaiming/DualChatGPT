@@ -32,6 +32,16 @@ The copy stores its Codex and desktop data under `~/Library/Application Support/
 
 The data section offers backup, restore, and uninstall. Uninstall moves the copy to the Trash and keeps its local data for reinstallation. The manager copies the official app locally. The repository contains the tool source and theme assets.
 
+## Optional proxy settings
+
+If expanding or collapsing a sidebar section shows `Failed to update section` and your network requires a proxy to reach ChatGPT, you can configure an HTTPS proxy for the copy.
+
+1. In Finder, press `⌘⇧G` and go to `~/Library/Application Support/DualCodex/`.
+2. Create a plain text file named `https-proxy` without a `.txt` extension. Enter one proxy URL on a single line, for example `http://127.0.0.1:8080`. Use the protocol, host and port from your own proxy settings. If you use a local proxy, start it first.
+3. Quit DualChatGPT with `⌘Q` and reopen it from the Dock. Restart the copy after each change.
+
+To restore the inherited network settings, empty or delete the file and restart the copy. The setting applies only to DualChatGPT and child processes that inherit its environment. It leaves the system proxy and official ChatGPT app unchanged. Keep passwords out of this file.
+
 ## Licensing
 
 Some themes are based on artwork by William Ryan. See [icons/LICENSE](icons/LICENSE) for the license.
