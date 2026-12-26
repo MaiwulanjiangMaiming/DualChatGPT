@@ -1,0 +1,28 @@
+DualChatGPT for Windows
+https://github.com/MaiwulanjiangMaiming/DualChatGPT
+
+简体中文
+
+1. 请先安装并打开 Microsoft Store 中带 Codex 的官方 ChatGPT 桌面应用。
+2. 将 ZIP 完整解压到独立文件夹，保留两个 EXE。打开 DualChatGPT Manager.exe。
+3. 点击「打开副号」，登录第二个账号。下次直接打开 DualChatGPT.exe 即可。
+4. 在「图标主题」中选色，点击「保存并应用」即可实时更新副号任务栏图标。
+
+本工具由社区开发，未进行代码签名，不含官方客户端。请从项目发布页获取文件并核对 SHA-256。
+本工具不会要求你在管理器内输入 ChatGPT 密码。请只在官方客户端或其登录页中登录。
+同步前需先在两个账号的 Codex 内分别打开或创建项目。同步、备份或恢复前请完全退出副号。
+本机备份未加密，可能包含登录信息和历史记录。请勿分享备份或个人数据目录。
+图标素材的授权说明见 LICENSE-icons.txt。
+
+English
+
+1. Install and open the official Microsoft Store ChatGPT desktop app with Codex.
+2. Extract all files into a dedicated folder. Keep both EXEs together. Open DualChatGPT Manager.exe.
+3. Choose 打开副号 to open the second account and sign in. Next time, launch DualChatGPT.exe directly.
+4. Under 图标主题, choose a color and click 保存并应用 to update the running window's taskbar icon.
+
+This unsigned community tool requires a separate installation of the official client. Obtain builds from the project release page and check the SHA-256 digest.
+The interface is in Simplified Chinese. Sign in only through the official app or its sign-in page. The manager never needs your ChatGPT password.
+Before syncing, open or create a Codex project in each account. Fully quit the second account before syncing, backing up or restoring.
+Local backups are unencrypted and can include sign-in data and history. Do not share backups or profile folders.
+For the icon artwork license, see LICENSE-icons.txt.
